@@ -1,0 +1,66 @@
+[
+    {
+        "Tipo": "Roupa",
+        "Titulo": "Roupa 1",
+        "Modelo": "Assets/Images/Models/Clothing/Modelo 1.png",
+        "Preco": "99,99",
+        "Id": "001",
+        "Filtro": "Vestido",
+        "Quantidade": 4,
+        "Tamanhos": ["M", "G"],
+        "Cores": ["Vermelho", "Preto"]
+    },
+    {
+        "Tipo": "Roupa",
+        "Titulo": "Roupa 2",
+        "Modelo": "Assets/Images/Models/Clothing/Modelo 2.png",
+        "Preco": "99,99",
+        "Id": "002",
+        "Filtro": "Vestido",
+        "Quantidade": 4,
+        "Tamanhos": ["M", "G"],
+        "Cores": ["Vermelho", "Preto"]
+    },
+    {
+        "Tipo": "Roupa",
+        "Titulo": "Roupa 3",
+        "Modelo": "Assets/Images/Models/Clothing/Modelo 3.png",
+        "Preco": "99,99",
+        "Id": "003",
+        "Filtro": "Conjunto",
+        "Quantidade": 4,
+        "Tamanhos": ["M", "G"],
+        "Cores": ["Vermelho", "Preto"]
+    },
+    {
+        "Tipo": "Roupa",
+        "Titulo": "Roupa 4",
+        "Modelo": "Assets/Images/Models/Clothing/Modelo 4.png",
+        "Preco": "99,99",
+        "Id": "004",
+        "Filtro": "Conjunto",
+        "Quantidade": 4,
+        "Tamanhos": ["M", "G"],
+        "Cores": ["Vermelho", "Preto"]
+    },
+    {
+        "Tipo": "Roupa",
+        "Titulo": "Roupa 5",
+        "Modelo": "Assets/Images/Models/Clothing/Modelo 5.png",
+        "Preco": "99,99",
+        "Id": "005",
+        "Filtro": "Vestido",
+        "Quantidade": 4,
+        "Tamanhos": ["M", "G"],
+        "Cores": ["Vermelho", "Preto"]
+    },
+    {
+        "Tipo": "Bijuteria",
+        "Titulo": "Colar dourada",
+        "Modelo": "Assets/Images/Sem joia.png",
+        "Preco": "99,99",
+        "Id": "001",
+        "Filtro": "Bijuteria",
+        "Quantidade": 4
+    }
+]

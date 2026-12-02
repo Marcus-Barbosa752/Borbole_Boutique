@@ -1,0 +1,12 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+:root {
+    --BACKGROUND_DARK: linear-gradient(to bottom, #000, #0d0018);
+    --PADDING_LEFT_RIGHT_TOP_BOTTOM: 20px 40px;
+    --FILTER_COLOR_BLACK: brightness(0) invert(1);
+}

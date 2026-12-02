@@ -1,0 +1,599 @@
+body {
+    height: 100dvh;
+    background: var(--BACKGROUND_DARK);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+section.ModalCarrinho {
+    position: absolute;
+    top: 100px;
+    right: -36%;
+    width: 440px;
+    height: calc(100dvh - 140px);
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px black;
+    z-index: 1;
+    overflow: hidden;
+}
+section.ModalCarrinho.slider-right {
+    animation: slide-right .5s cubic-bezier(0.680, -0.550, 0.265, 1.550) both;
+}
+@keyframes slide-right {
+    0% {
+        right: 48px;
+    }
+    100% {
+        right: -36%;
+    }
+}
+section.ModalCarrinho.slide-left {
+    animation: slide-left .5s cubic-bezier(0.680, -0.550, 0.265, 1.550) both;
+}
+@keyframes slide-left {
+    0% {
+        right: -36%;
+    }
+    100% {
+        right: 48px;
+    }
+}
+
+
+
+
+
+section.ModalCarrinho h4 {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+section.ModalCarrinho div {
+    width: 100%;
+    height: calc(100% - 130px);
+}
+
+section.ModalCarrinho div .InserirProduto {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+section.ModalCarrinho div .InserirProduto::-webkit-scrollbar {
+    width: 0;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho {
+    width: 100%;
+    height: 130px;
+    flex: 0 0 130px;
+    border: solid #CFCFCF 1px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    padding: 2px;
+    cursor: pointer;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho:hover {
+    box-shadow: 0 0 2px black;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .BgPeca {
+    width: 100px;
+    height: 100%;
+    background: #CECECE;
+    border-radius: 10px;
+    position: relative;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .BgPeca img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes {
+    background: none;
+    width: calc(100% - 100px);
+    height: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes h4 {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.icone-del-product-bag {
+    background: #e60000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+}
+
+.icone-del-product-bag img {
+    filter: brightness(0) invert(1);
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px 10px 20px;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section span {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section .Count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #FAF0E6;
+    box-shadow: inset 0 0 4px #E6E6E6;
+    padding: 5px;
+    border-radius: 20px;
+    width: 100px;
+    height: 30px;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section .Count span {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section .Count button {
+    width: 20px;
+    height: 100%;
+    border: none;
+    background: #FCF4ED;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(0, 0, 0, .25);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+
+
+
+section.ModalCarrinho div .Informacoes {
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: black;
+}
+
+section.ModalCarrinho div .Informacoes h3 {
+    color: white;
+}
+
+section.ModalCarrinho div .Informacoes .icone-next-bag {
+    background: #222222;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 10px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+section.ModalCarrinho div .Informacoes .icone-next-bag img {
+    filter: brightness(0) saturate(100%) invert(75%) sepia(84%) saturate(327%) hue-rotate(337deg) brightness(103%) contrast(89%);
+    width: 20px;
+    padding: 2px;
+}
+
+img.EfeiteTop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 400px;
+    z-index: -1;
+}
+
+img.EfeiteBottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 300px;
+    z-index: -1;
+}
+
+header {
+    height: 100%;
+    width: 90px;
+}
+
+header img.Logo {
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-top: 20px;
+    width: 50px;
+}
+
+header nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 100%;
+    padding: 10px;
+    width: 100%;
+}
+
+header nav button {
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-size: 10px;
+    font-weight: bold;
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: white;
+}
+
+header nav button.ActivateButtonNav,
+header nav button:hover {
+    background: linear-gradient(to bottom, rgba(216, 169, 16, .40), rgba(114, 89, 9, .20));
+    border: solid #D8A910 1px;
+}
+
+header nav button img {
+    filter: var(--FILTER_COLOR_BLACK);
+    width: 20px;
+}
+
+main {
+    height: calc(100dvh - 20px);
+    width: calc(100dvw - 110px);
+    background: url("../Images/Fundo\ Creme\ com\ Ondas\ Douradas.png");
+    background-position: center;
+    background-size: cover;
+    border-radius: 10px;
+    overflow-y: auto;
+}
+
+main::-webkit-scrollbar {
+    width: 0;
+}
+
+main section.Header {
+    width: 100%;
+    padding: var(--PADDING_LEFT_RIGHT_TOP_BOTTOM);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+main section.Header h4 {
+    font-size: 22px;
+}
+
+main section.Header div {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+main section.Header div .BorderImgFoto {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #D4AF37, #6E5B1D);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+main section.Header div .BorderImgFoto img {
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+main section.Header div .BorderImgFoto img.AngleSmallDownFoto {
+    position: absolute;
+    right: -26px;
+    width: 22px;
+    height: 22px;
+}
+
+main section.Header div button {
+    background: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: solid black 1px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+main section.Header div button img {
+    width: 20px;
+}
+
+main section.FilterSearch {
+    width: 100%;
+    padding: var(--PADDING_LEFT_RIGHT_TOP_BOTTOM);
+    display: flex;
+    justify-content: space-between;
+}
+
+main section.FilterSearch nav {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+main section.FilterSearch nav button {
+    background: none;
+    border-radius: 20px;
+    border: solid #CFCFCF 1px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+main section.FilterSearch nav button:hover {
+    background: black;
+    color: white;
+    border: none;
+}
+
+main section.FilterSearch nav button.BtnFilterSearchActive {
+    background: black;
+    color: white;
+}
+
+main section.FilterSearch nav button:nth-child(5) {
+    border: solid #FF9D00 1px;
+    box-shadow: 0 0 4px 1px #FF9D00;
+}
+
+main section.FilterSearch div {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+main section.FilterSearch div input {
+    padding: 10px;
+    background: none;
+    outline: none;
+    border-radius: 20px;
+    border: solid #CFCFCF 1px;
+    color: black;
+    font-weight: bold;
+    font-size: 14px;
+    padding-left: 40px;
+}
+
+main section.FilterSearch div input::placeholder {
+    color: black;
+}
+
+main section.FilterSearch div .icone-busca {
+    position: absolute;
+    background: #000000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    left: 4px;
+    cursor: pointer;
+}
+
+main section.FilterSearch div .icone-busca img {
+    filter: brightness(0) invert(1);
+    width: 20px;
+    padding: 2px;
+}
+
+main section.Produtos {
+    padding: var(--PADDING_LEFT_RIGHT_TOP_BOTTOM);
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    grid-auto-rows: 200px;
+    justify-content: space-between;
+    grid-gap: 20px;
+}
+
+main section.Produtos .CardProdutos {
+    border: solid #CFCFCF 1px;
+    border-radius: 10px;
+    display: flex;
+    gap: 20px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+main section.Produtos .CardProdutos:hover {
+    box-shadow: 0 0 2px black;
+}
+
+main section.Produtos .CardProdutos .BackgroundImg {
+    position: relative;
+    width: 160px;
+    height: 100%;
+    background: #CECECE;
+    border-radius: inherit;
+}
+
+main section.Produtos .CardProdutos .BackgroundImg img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+}
+
+main section.Produtos .CardProdutos .Informacoes {
+    height: 100%;
+    width: 66%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 0;
+    font-weight: bold;
+}
+
+main section.Produtos .CardProdutos .Informacoes .Top,
+main section.Produtos .CardProdutos .Informacoes .Bottom {
+    font-size: 16px;
+}
+
+main section.Produtos .CardProdutos .Informacoes .Bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+main section.Produtos .CardProdutos .Informacoes .Bottom span {
+    font-size: 20px;
+}
+
+main section.Produtos .CardProdutos .Informacoes .Bottom nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+}
+/* Interações dos produtos e da sacola */
+main section.Produtos .CardProdutos .Informacoes .Top {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ProdutoId {
+    color: #686868;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+main section.Produtos .CardProdutos .Informacoes .Bottom nav img {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+main section.Produtos .CardProdutos .Informacoes .Bottom nav img[data-action="add"] {
+    cursor: pointer;
+}
+
+main section.Produtos .CardProdutos .Informacoes .Bottom nav img[data-action="add"]:hover {
+    transform: scale(1.12);
+}
+
+.ProdutosVazios,
+.CarrinhoVazio {
+    padding: 20px;
+    color: #555;
+    font-size: 14px;
+}
+
+section.ModalCarrinho div .InserirProduto {
+    justify-content: flex-start;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes {
+    min-width: 0;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes h4 {
+    gap: 8px;
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+
+.icone-del-product-bag {
+    flex: 0 0 22px;
+    border: 0;
+}
+
+section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section .Count button {
+    flex: 0 0 20px;
+}
+
+@media (max-width: 760px) {
+    section.ModalCarrinho {
+        right: -110%;
+        width: min(440px, calc(100vw - 30px));
+    }
+
+    @keyframes slide-left {
+        0% { right: -110%; }
+        100% { right: 15px; }
+    }
+
+    @keyframes slide-right {
+        0% { right: 15px; }
+        100% { right: -110%; }
+    }
+
+    main section.Produtos {
+        grid-template-columns: 1fr;
+    }
+}

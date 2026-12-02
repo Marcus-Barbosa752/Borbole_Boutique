@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borbole_Boutique</title>
+    <link rel="stylesheet" href="Assets/Css/Variaveis.css">
+    <link rel="stylesheet" href="Assets/Css/index.css">
+</head>
+<body>
+
+    <!-- Modal de carrinho -->
+    <section class="ModalCarrinho">
+        <h4>Sacola <span>0</span></h4>
+
+        <div>
+            <div class="InserirProduto">
+                
+                <!--
+                <div class="CardCarrinho">
+                    <div class="BgPeca">
+                        <img width="50" src="Assets/Images/Models/Clothing/Modelo 1.png" alt="">
+                    </div>
+
+                    <div class="Informacoes">
+                        <h4>
+                            Nome da peça
+                            <span class="icone-del-product-bag">
+                                <img width="20" src="Assets/Images/Icon/trash-xmark.svg" alt="">
+                            </span>
+                        </h4>
+
+                        <section>
+                            <span>$ 199,99</span>
+
+                            <div class="Count">
+                                <button>-</button>
+                                <span>1</span>
+                                <button>+</button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                -->
+
+            </div>
+
+            <div class="Informacoes">
+                <h3>Total 000,00</h3>
+                <span class="icone-next-bag" id="BtnEnviarSacola">
+                    <img width="20" src="Assets/Images/Icon/angle-small-right.svg" alt="">
+                </span>
+            </div>
+        </div>
+    </section>
+    
+    <img class="EfeiteTop" src="Assets/Images/Ornamento Dourado com Borboleta e Brilho.png" alt="">
+    <img class="EfeiteBottom" src="Assets/Images/Flourish Dourado com Borboleta Luminosa.png" alt="">
+    <header>
+        <img class="Logo" width="20" src="Assets/Images/Logo.png" alt="Logo">
+
+        <nav>
+            <button class="BtnNav ActivateButtonNav">
+                <img width="20" src="Assets/Images/Icon/home.svg" alt="Ico Inicio">
+                <span>Inicio</span>
+            </button>
+
+            <button class="BtnNav">
+                <img width="20" src="Assets/Images/Icon/bags-shopping.svg" alt="Ico Sacola">
+                <span>Sacola</span>
+            </button>
+
+            <button class="BtnNav">
+                <img width="20" src="Assets/Images/Icon/customer-service.svg" alt="Ico Ajuda">
+                <span>Ajuda</span>
+            </button>
+
+            <button class="BtnNav">
+                <img width="20" src="Assets/Images/Icon/info.svg" alt="Ico Sobre">
+                <span>Sobre</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="Header">
+            <h4>Modelos</h4>
+
+            <div>
+                <div class="BorderImgFoto">
+                    <img width="40" src="Assets/Images/user.png" alt="Sua foto">
+                    <img class="AngleSmallDownFoto" src="Assets/Images/Icon/angle-small-down.svg" alt="">
+                </div>
+
+                <button id="BtnToggleSacola">
+                    <img width="40" src="Assets/Images/Icon/bags-shopping.svg" alt="">
+                    <span>Sacola (0)</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="FilterSearch">
+            <nav>
+                <button class="BtnFilterSearchActive">Tudo</button>
+                <button>Vestido</button>
+                <button>Camisa</button>
+                <button>Conjunto</button>
+                <button>Bijuteria</button>
+            </nav>
+
+            <div class="campo-busca">
+                <span class="icone-busca">
+                    <img width="20" src="Assets/Images/Icon/search.svg" alt="">
+                </span>
+                <input type="text" placeholder="Pesquisa pelo nome ou id">
+                <img width="20" src="Assets/Images/Icon/filter.svg" alt="">
+            </div>    
+        </section>
+
+        <section class="Produtos" id="InsertProduct">
+            <!--
+            <div class="CardProdutos">
+                <div class="BackgroundImg">
+                    <img width="50" src="Assets/Images/Models/Clothing/Modelo 1.png" alt="">
+                </div>
+
+                <div class="Informacoes">
+                    <div class="Top">
+                        Nome do Produto
+                    </div>
+
+                    <div class="Bottom">
+                        <span>$ 199,99</span>
+
+                        <nav>
+                            <img width="20" src="Assets/Images/Icon/shopping-bag-add.svg" alt="">
+                            <img width="20" src="Assets/Images/Icon/user-bag.svg" alt="">
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            -->
+        </section>
+    </main>
+
+    <script type="module" src="Assets/Javascript/index.js"></script>
+    <script src="Assets/Javascript/Navegacao.js"></script>
+</body>
+</html>
