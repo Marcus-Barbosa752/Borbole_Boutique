@@ -11,11 +11,18 @@ const BtnToggleSacola = document.getElementById("BtnToggleSacola")
 const ContadorModal = document.querySelector(".ModalCarrinho > h4 span")
 const TotalCarrinho = document.querySelector(".ModalCarrinho .Informacoes h3")
 const BtnEnviarSacola = document.getElementById("BtnEnviarSacola")
+const ProdutosSacola = document.getElementById("ProdutosSacola")
+const SacolaQuantidade = document.getElementById("SacolaQuantidade")
+const ItensNotaFiscal = document.getElementById("ItensNotaFiscal")
+const TotalNotaTopo = document.getElementById("TotalNotaTopo")
+const TotalNotaFinal = document.getElementById("TotalNotaFinal")
+const BtnFinalizarPedido = document.getElementById("BtnFinalizarPedido")
 
 
 let ListaProdutos = []
 let FiltroAtual = "Tudo"
 const Carrinho = new Map()
+const VariacoesCarrinho = new Map()
 const Telefone = "555571993359371"
 
 function Normalizar(Texto = "") {
@@ -95,6 +102,91 @@ function RenderizarCarrinho() {
     ContadorModal.textContent = QuantidadeTotal
     BtnToggleSacola.querySelector("span").textContent = `Sacola (${QuantidadeTotal})`
     TotalCarrinho.textContent = `Total ${FormatarPreco(ValorTotal)}`
+    RenderizarSacola()
+}
+
+
+function EscaparHTML(Valor = "") {
+    return String(Valor).replace(/[&<>"']/g, (Caractere) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[Caractere])
+}
+
+function RenderizarSacola() {
+    let QuantidadeTotal = 0
+    let ValorTotal = 0
+    const Entradas = [...Carrinho.entries()].filter(([Index]) => ListaProdutos[Index])
+
+    if (Entradas.length === 0) {
+        ProdutosSacola.innerHTML = '<p class="CarrinhoVazio">Sua sacola está vazia.</p>'
+        ItensNotaFiscal.innerHTML = '<p class="NotaVazia">Nenhum produto adicionado.</p>'
+    } else {
+        ProdutosSacola.innerHTML = Entradas.map(([Index, Quantidade]) => {
+            const Produto = ListaProdutos[Index]
+            const Preco = ConverterPreco(Produto.Preco)
+            const Subtotal = Preco * Quantidade
+            if (!VariacoesCarrinho.has(Index)) {
+                VariacoesCarrinho.set(Index, {
+                    Tamanho: Produto.Tamanhos?.[0] || "",
+                    Cor: Produto.Cores?.[0] || ""
+                })
+            }
+            const Variacoes = VariacoesCarrinho.get(Index)
+
+            QuantidadeTotal += Quantidade
+            ValorTotal += Subtotal
+
+            const SeletorTamanho = Array.isArray(Produto.Tamanhos) && Produto.Tamanhos.length
+                ? `<label class="CampoVariacao">Tamanho<select data-action="variant-size" data-product-index="${Index}">${Produto.Tamanhos.map((Tamanho) => `<option value="${EscaparHTML(Tamanho)}" ${Variacoes.Tamanho === Tamanho ? "selected" : ""}>${EscaparHTML(Tamanho)}</option>`).join("")}</select></label>` : ""
+
+            const SeletorCor = Array.isArray(Produto.Cores) && Produto.Cores.length
+                ? `<label class="CampoVariacao">Cor<select data-action="variant-color" data-product-index="${Index}">${Produto.Cores.map((Cor) => `<option value="${EscaparHTML(Cor)}" ${Variacoes.Cor === Cor ? "selected" : ""}>${EscaparHTML(Cor)}</option>`).join("")}</select></label>` : ""
+
+            return `
+                <article class="CardCarrinhoSacola" data-cart-index="${Index}">
+                    <div class="BgPeca"><img src="${EscaparHTML(Produto.Modelo || "Assets/Images/Sem roupa.png")}" alt="${EscaparHTML(Produto.Titulo || "Produto")}"></div>
+                    <div class="Informacoes">
+                        <h4>
+                            <span class="TituloProdutoSacola">${EscaparHTML(Produto.Titulo || "Sem título")}</span>
+                            <button type="button" class="icone-del-product-bag" data-action="remove" data-product-index="${Index}" aria-label="Remover produto"><img src="Assets/Images/Icon/trash-xmark.svg" alt=""></button>
+                        </h4>
+                        <div class="DadosProdutoSacola"><small>${EscaparHTML(Produto.Tipo || "Produto")} · ID: ${EscaparHTML(Produto.Id ?? "—")}</small><strong>R$ ${FormatarPreco(Preco)}</strong></div>
+                        <div class="VariacoesProduto">${SeletorTamanho}${SeletorCor}</div>
+                        <section>
+                            <span class="SubtotalProduto">R$ ${FormatarPreco(Subtotal)}</span>
+                            <div class="Count">
+                                <button type="button" data-action="decrease" data-product-index="${Index}" aria-label="Diminuir quantidade">−</button>
+                                <span>${Quantidade}</span>
+                                <button type="button" data-action="increase" data-product-index="${Index}" aria-label="Aumentar quantidade">+</button>
+                            </div>
+                        </section>
+                    </div>
+                </article>`
+        }).join("")
+
+        ItensNotaFiscal.innerHTML = Entradas.map(([Index, Quantidade], Posicao) => {
+            const Produto = ListaProdutos[Index]
+            const Variacoes = VariacoesCarrinho.get(Index) || {
+                Tamanho: Produto.Tamanhos?.[0] || "",
+                Cor: Produto.Cores?.[0] || ""
+            }
+            const Subtotal = ConverterPreco(Produto.Preco) * Quantidade
+            const Detalhes = [
+                Produto.Tipo ? `Tipo: ${EscaparHTML(Produto.Tipo)}` : "",
+                `ID: ${EscaparHTML(Produto.Id ?? "—")}`,
+                `Qtd.: ${Quantidade}`,
+                Variacoes.Tamanho ? `Tam.: ${EscaparHTML(Variacoes.Tamanho)}` : "",
+                Variacoes.Cor ? `Cor: ${EscaparHTML(Variacoes.Cor)}` : ""
+            ].filter(Boolean).join(" · ")
+
+            return `<div class="NotaItem"><h5><span>${Posicao + 1}º ${EscaparHTML(Produto.Titulo || "Produto")}</span><span>R$ ${FormatarPreco(Subtotal)}</span></h5><p>${Detalhes}</p></div>`
+        }).join("")
+    }
+
+    const TotalFormatado = `R$ ${FormatarPreco(ValorTotal)}`
+    SacolaQuantidade.textContent = `${QuantidadeTotal} ${QuantidadeTotal === 1 ? "item" : "itens"}`
+    TotalNotaTopo.textContent = TotalFormatado
+    TotalNotaFinal.textContent = TotalFormatado
 }
 
 function AlternarCarrinho() {
@@ -164,8 +256,7 @@ InsertProduct.addEventListener("click", (Evento) => {
         return
     }
 
-    // Clique no card: reservado para outra função
-    alert("ok")
+    // Clique no card: reservado para a funcionalidade própria do card.
 })
 
 InsertProduct.addEventListener("keydown", (Evento) => {
@@ -185,6 +276,7 @@ InserirProduto.addEventListener("click", (Evento) => {
 
     if (Acao === "remove" || (Acao === "decrease" && Quantidade <= 1)) {
         Carrinho.delete(Index)
+        VariacoesCarrinho.delete(Index)
     } else if (Acao === "decrease") {
         Carrinho.set(Index, Quantidade - 1)
     } else if (Acao === "increase") {
@@ -193,6 +285,41 @@ InserirProduto.addEventListener("click", (Evento) => {
     }
 
     RenderizarCarrinho()
+})
+
+
+ProdutosSacola.addEventListener("click", (Evento) => {
+    const Botao = Evento.target.closest("[data-action]")
+    if (!Botao) return
+
+    const Index = Number(Botao.dataset.productIndex)
+    const Acao = Botao.dataset.action
+    const Quantidade = Carrinho.get(Index) || 0
+
+    if (Acao === "remove" || (Acao === "decrease" && Quantidade <= 1)) {
+        Carrinho.delete(Index)
+        VariacoesCarrinho.delete(Index)
+        RenderizarCarrinho()
+        return
+    }
+    if (Acao === "decrease") {
+        Carrinho.set(Index, Quantidade - 1)
+        RenderizarCarrinho()
+        return
+    }
+    if (Acao === "increase") AdicionarAoCarrinho(Index)
+})
+
+ProdutosSacola.addEventListener("change", (Evento) => {
+    const Seletor = Evento.target.closest('select[data-action^="variant-"]')
+    if (!Seletor) return
+
+    const Index = Number(Seletor.dataset.productIndex)
+    const Variacoes = VariacoesCarrinho.get(Index) || {}
+    if (Seletor.dataset.action === "variant-size") Variacoes.Tamanho = Seletor.value
+    if (Seletor.dataset.action === "variant-color") Variacoes.Cor = Seletor.value
+    VariacoesCarrinho.set(Index, Variacoes)
+    RenderizarSacola()
 })
 
 BotoesFiltro.forEach((Botao) => {
@@ -220,32 +347,36 @@ async function CarregarProdutos() {
     RenderizarCarrinho()
 }
 
-BtnEnviarSacola.onclick = () => {
+function EnviarPedidoWhatsApp() {
     if (Carrinho.size === 0) {
         alert("Sua sacola está vazia!")
         return
     }
 
     let ValorTotal = 0
-
     const Lista = [...Carrinho.entries()].map(([Index, Quantidade]) => {
         const Produto = ListaProdutos[Index]
-
         if (!Produto) return ""
 
         const Preco = ConverterPreco(Produto.Preco)
         const Subtotal = Preco * Quantidade
-
+        const Variacoes = VariacoesCarrinho.get(Index) || {
+            Tamanho: Produto.Tamanhos?.[0] || "",
+            Cor: Produto.Cores?.[0] || ""
+        }
         ValorTotal += Subtotal
 
         return [
             `*${Produto.Titulo}*`,
+            `Tipo: ${Produto.Tipo || "Produto"}`,
             `ID: ${Produto.Id}`,
             `Quantidade: ${Quantidade}`,
+            Variacoes.Tamanho ? `Tamanho: ${Variacoes.Tamanho}` : "",
+            Variacoes.Cor ? `Cor: ${Variacoes.Cor}` : "",
             `Valor unitário: R$ ${FormatarPreco(Preco)}`,
             `Subtotal: R$ ${FormatarPreco(Subtotal)}`,
             ""
-        ].join("\n")
+        ].filter(Boolean).join("\n")
     }).filter(Boolean)
 
     const Mensagem = [
@@ -254,7 +385,6 @@ BtnEnviarSacola.onclick = () => {
         "*RESUMO DO PEDIDO*",
         "",
         ...Lista,
-        "",
         "--------------------------",
         `*TOTAL: R$ ${FormatarPreco(ValorTotal)}*`,
         "--------------------------",
@@ -265,5 +395,8 @@ BtnEnviarSacola.onclick = () => {
     const LinkWhatsapp = `https://wa.me/${Telefone}?text=${encodeURIComponent(Mensagem)}`
     window.open(LinkWhatsapp, "_blank")
 }
+
+BtnEnviarSacola.addEventListener("click", EnviarPedidoWhatsApp)
+BtnFinalizarPedido.addEventListener("click", EnviarPedidoWhatsApp)
 
 CarregarProdutos()
