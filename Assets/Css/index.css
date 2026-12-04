@@ -42,11 +42,6 @@ section.ModalCarrinho.slide-left {
         right: 48px;
     }
 }
-
-
-
-
-
 section.ModalCarrinho h4 {
     width: 100%;
     padding: 20px;
@@ -57,12 +52,42 @@ section.ModalCarrinho h4 {
     font-size: 17px;
 }
 
-section.ModalCarrinho div {
+/* Estrutura interna do modal: limitar as regras ao primeiro nível
+   para não deformar os cards e seus elementos filhos. */
+section.ModalCarrinho > div {
     width: 100%;
-    height: calc(100% - 130px);
+    height: calc(100% - 65px);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
-section.ModalCarrinho div .InserirProduto {
+section.ModalCarrinho > div > .InserirProduto {
+    width: 100%;
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0 2px 12px;
+    overflow-y: auto;
+}
+
+section.ModalCarrinho > div > .Informacoes {
+    width: 100%;
+    height: auto;
+    min-height: 65px;
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: black;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola {
     width: 100%;
     height: 100%;
     display: flex;
@@ -187,12 +212,6 @@ section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section .Co
     font-weight: bold;
     cursor: pointer;
 }
-
-
-
-
-
-
 section.ModalCarrinho div .Informacoes {
     width: 100%;
     height: auto;
@@ -292,9 +311,10 @@ header nav button img {
 }
 
 main {
+    position: relative;
     height: calc(100dvh - 20px);
     width: calc(100dvw - 110px);
-    background: url("../Images/Fundo\ Creme\ com\ Ondas\ Douradas.png");
+    background: var(--BACKGROUND_TEXTURIZADO_LIGHT);
     background-position: center;
     background-size: cover;
     border-radius: 10px;
@@ -596,4 +616,501 @@ section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section .Co
     main section.Produtos {
         grid-template-columns: 1fr;
     }
+}
+section.AbaSacola {
+    position: fixed;
+    width: calc(100% - 100px);
+    height: 100%;
+    top: 0;
+    right: 0;
+    border-radius: inherit;
+    background: var(--BACKGROUND_TEXTURIZADO_LIGHT);
+    display: grid;
+    grid-template-columns: 60% 40%;
+}
+section.AbaSacola section.CarrinhoSacola {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+section.AbaSacola section.CarrinhoSacola header {
+    width: 100%;
+    height: auto;
+}
+section.AbaSacola section.CarrinhoSacola header h4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 20px;
+}
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 130px;
+    gap: 10px;
+    align-content: start;
+    padding: 20px 10px;
+}
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola {
+    width: 100%;
+    height: 130px;
+    min-width: 0;
+    box-sizing: border-box;
+    border: solid #CFCFCF 1px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    padding: 2px;
+    cursor: pointer;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola:hover {
+    box-shadow: 0 0 2px black;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .BgPeca {
+    width: 100px;
+    height: 100%;
+    background: #CECECE;
+    border-radius: 10px;
+    position: relative;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .BgPeca img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .Informacoes {
+    background: none;
+    width: calc(100% - 100px);
+    height: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .Informacoes h4 {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .Informacoes h4 .icone-del-product-bag {
+    background: #e60000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .Informacoes h4 .icone-del-product-bag img {
+    filter: brightness(0) invert(1);
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .Informacoes section {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px 10px 20px;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .Informacoes section span {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .Informacoes section .Count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #FAF0E6;
+    box-shadow: inset 0 0 4px #E6E6E6;
+    padding: 5px;
+    border-radius: 20px;
+    width: 100px;
+    height: 30px;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .Informacoes section .Count span {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola .Informacoes section .Count button {
+    width: 20px;
+    height: 100%;
+    border: none;
+    background: #FCF4ED;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(0, 0, 0, .25);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+section.AbaSacola section.ContainerNotaFiscal {
+    padding: 20px;
+}
+
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    border: solid #CFCFCF 1px;
+    box-shadow: 0 0 4px #DCD9D9;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal h4 {
+    width: 100%;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: solid #F6DEC1 1px;
+    box-shadow: 0 0 4px #CFCFCF;
+    font-size: 17px;
+}
+
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal section.Valores {
+    width: 100%;
+    height: 75%;
+    background: url("../Images/Borboletas\ Douradas\ em\ Ondas\ Luminosas.png");
+    background-position: center;
+    background-size: cover;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    color: #F1C76E;
+    font-weight: bold;
+    font-size: 20px;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal header img.icone-dourado {
+    filter: brightness(0) saturate(100%) invert(83%) sepia(35%) saturate(676%) hue-rotate(352deg) brightness(99%) contrast(91%);
+    width: 30px;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal section .Divisao {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, #C8A44E, #E7A913, #C8A44E);
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal section h5 {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 17px;
+    color: white;
+    margin-top: 10px;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal h3 {
+    color: #F1C76E;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button {
+    background: linear-gradient(to left, #EAB652, #C4953E);
+    padding: 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button:hover {
+    background: none;
+    border: solid #C4953E 1px;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button img {
+    width: 22px;
+}
+section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button div {
+    width: 65%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Aba Sacola integrada ao carrinho */
+main > section.AbaSacola {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: none;
+    grid-template-columns: minmax(0, 60%) minmax(320px, 40%);
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+main.sacola-ativa > section.Header,
+main.sacola-ativa > section.FilterSearch,
+main.sacola-ativa > section.Produtos {
+    display: none;
+}
+
+main.sacola-ativa > section.AbaSacola {
+    display: grid;
+}
+
+section.AbaSacola .CarrinhoSacola {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+section.AbaSacola .CarrinhoSacola header h4 {
+    gap: 12px;
+}
+
+section.AbaSacola .CarrinhoSacola header h4 span {
+    color: #8b6a2b;
+    font-size: 14px;
+}
+
+section.AbaSacola .CarrinhoSacola section.ProdutosSacola {
+    height: calc(100% - 60px);
+    overflow-y: auto;
+    align-content: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(150px, auto);
+    gap: 12px;
+    padding: 16px 10px 24px;
+}
+
+.CardCarrinhoSacola .BgPeca {
+    flex: 0 0 88px;
+    min-width: 0;
+}
+
+.CardCarrinhoSacola .Informacoes {
+    min-width: 0;
+    overflow: hidden;
+    gap: 5px;
+}
+
+.CardCarrinhoSacola .Informacoes h4 {
+    gap: 6px;
+    padding: 7px 8px !important;
+    font-size: 13px;
+}
+
+.CardCarrinhoSacola .TituloProdutoSacola {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.CardCarrinhoSacola .DadosProdutoSacola {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0 8px;
+}
+
+.CardCarrinhoSacola .DadosProdutoSacola small {
+    color: #666;
+    font-size: 10px;
+}
+
+.CardCarrinhoSacola .DadosProdutoSacola strong {
+    font-size: 12px;
+}
+
+.CardCarrinhoSacola .VariacoesProduto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 0 8px;
+}
+
+.CardCarrinhoSacola .CampoVariacao {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #555;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.CardCarrinhoSacola .CampoVariacao select {
+    max-width: 82px;
+    padding: 3px;
+    border: 1px solid #d8c8a8;
+    border-radius: 5px;
+    background: #fffaf2;
+    color: #333;
+    font-size: 10px;
+}
+
+.CardCarrinhoSacola .Informacoes section {
+    gap: 5px;
+    padding: 2px 7px 7px !important;
+}
+
+.CardCarrinhoSacola .Informacoes section .SubtotalProduto {
+    font-size: 11px !important;
+}
+
+.CardCarrinhoSacola .Informacoes section .Count {
+    width: 76px !important;
+    height: 25px !important;
+    gap: 4px !important;
+    padding: 3px !important;
+}
+
+.CardCarrinhoSacola .Informacoes section .Count button {
+    flex: 0 0 18px;
+    width: 18px !important;
+    font-size: 12px !important;
+}
+
+.CardCarrinhoSacola .Informacoes section .Count span {
+    font-size: 11px !important;
+}
+
+section.AbaSacola .ContainerNotaFiscal {
+    min-width: 0;
+    min-height: 0;
+}
+
+section.AbaSacola .NotaFiscal {
+    min-height: 0;
+}
+
+section.AbaSacola .NotaFiscal .Valores {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+section.AbaSacola .NotaFiscal .Valores > section {
+    min-height: 0;
+}
+
+section.AbaSacola .NotaFiscal .NotaItem {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+section.AbaSacola .NotaFiscal .NotaItem h5 {
+    gap: 8px;
+    font-size: 13px;
+}
+
+section.AbaSacola .NotaFiscal .NotaItem h5 span:first-child {
+    overflow-wrap: anywhere;
+}
+
+section.AbaSacola .NotaFiscal .NotaItem p {
+    color: #f4e8cf;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+section.AbaSacola .NotaFiscal .NotaVazia {
+    color: #f4e8cf;
+    font-size: 13px;
+}
+
+@media (max-width: 1050px) {
+    main > section.AbaSacola {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        overflow-y: auto;
+    }
+
+    section.AbaSacola .CarrinhoSacola {
+        min-height: 340px;
+    }
+
+    section.AbaSacola .CarrinhoSacola section.ProdutosSacola {
+        height: 270px;
+    }
+
+    section.AbaSacola .ContainerNotaFiscal {
+        padding-top: 0;
+    }
+
+    section.AbaSacola .NotaFiscal .Valores {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 600px) {
+    section.AbaSacola .CarrinhoSacola section.ProdutosSacola {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: minmax(140px, auto);
+    }
+}
+
+
+/* Correção de escopo do modal lateral da sacola */
+section.ModalCarrinho {
+    display: block;
+    box-sizing: border-box;
+}
+
+section.ModalCarrinho > h4 {
+    height: 65px;
+    box-sizing: border-box;
+}
+
+section.ModalCarrinho > div > .InserirProduto .CardCarrinho {
+    flex: 0 0 130px;
+    box-sizing: border-box;
+}
+
+section.ModalCarrinho > div > .Informacoes h3 {
+    margin: 0;
+    color: #fff;
+}
+
+section.ModalCarrinho > div > .Informacoes .icone-next-bag {
+    flex: 0 0 30px;
 }
