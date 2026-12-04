@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Borbole_Boutique</title>
+    <link rel="shortcut icon" href="Assets/Images/Logo.png" type="image/x-icon">
     <link rel="stylesheet" href="Assets/Css/Variaveis.css">
     <link rel="stylesheet" href="Assets/Css/index.css">
 </head>
@@ -60,22 +61,22 @@
         <img class="Logo" width="20" src="Assets/Images/Logo.png" alt="Logo">
 
         <nav>
-            <button class="BtnNav ActivateButtonNav">
+            <button class="BtnNav ActivateButtonNav" data-page="inicio">
                 <img width="20" src="Assets/Images/Icon/home.svg" alt="Ico Inicio">
                 <span>Inicio</span>
             </button>
 
-            <button class="BtnNav">
+            <button class="BtnNav" data-page="sacola">
                 <img width="20" src="Assets/Images/Icon/bags-shopping.svg" alt="Ico Sacola">
                 <span>Sacola</span>
             </button>
 
-            <button class="BtnNav">
+            <button class="BtnNav" data-page="ajuda">
                 <img width="20" src="Assets/Images/Icon/customer-service.svg" alt="Ico Ajuda">
                 <span>Ajuda</span>
             </button>
 
-            <button class="BtnNav">
+            <button class="BtnNav" data-page="sobre">
                 <img width="20" src="Assets/Images/Icon/info.svg" alt="Ico Sobre">
                 <span>Sobre</span>
             </button>
@@ -83,6 +84,7 @@
     </header>
 
     <main>
+        <!-- Aba inicial -->
         <section class="Header">
             <h4>Modelos</h4>
 
@@ -140,6 +142,51 @@
                 </div>
             </div>
             -->
+        </section>
+
+        <!-- Aba sacola -->
+        <section class="AbaSacola" aria-label="Minha sacola">
+            <section class="CarrinhoSacola">
+                <header>
+                    <h4>Sacola <span id="SacolaQuantidade">0 itens</span></h4>
+                </header>
+
+                <section class="ProdutosSacola" id="ProdutosSacola">
+                    <p class="CarrinhoVazio">Sua sacola está vazia.</p>
+                </section>
+            </section>
+
+            <!-- Nota fiscal -->
+            <section class="ContainerNotaFiscal">
+                <div class="NotaFiscal">
+                    <h4>Total <span id="TotalNotaTopo">R$ 0,00</span></h4>
+
+                    <section class="Valores">
+                        <header>
+                            <img src="Assets/Images/Icon/shopping-bag.svg" alt="" class="icone-dourado">
+                            Nota
+                        </header>
+
+                        <section>
+                            <div class="Divisao"></div>
+                            <div class="Informacoes" id="ItensNotaFiscal">
+                                <p class="NotaVazia">Nenhum produto adicionado.</p>
+                            </div>
+                            <div class="Divisao"></div>
+                        </section>
+
+                        <h3>Total <span id="TotalNotaFinal">R$ 0,00</span></h3>
+                    </section>
+
+                    <button type="button" id="BtnFinalizarPedido">
+                        <div>
+                            <img width="20" src="Assets/Images/Icon/whatsapp.svg" alt="">
+                            Fazer pedido
+                        </div>
+                        <img width="20" src="Assets/Images/Icon/caret-right.svg" alt="">
+                    </button>
+                </div>
+            </section>
         </section>
     </main>
 
