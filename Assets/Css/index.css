@@ -20,28 +20,35 @@ section.ModalCarrinho {
     z-index: 1;
     overflow: hidden;
 }
+
 section.ModalCarrinho.slider-right {
     animation: slide-right .5s cubic-bezier(0.680, -0.550, 0.265, 1.550) both;
 }
+
 @keyframes slide-right {
     0% {
         right: 48px;
     }
+
     100% {
         right: -36%;
     }
 }
+
 section.ModalCarrinho.slide-left {
     animation: slide-left .5s cubic-bezier(0.680, -0.550, 0.265, 1.550) both;
 }
+
 @keyframes slide-left {
     0% {
         right: -36%;
     }
+
     100% {
         right: 48px;
     }
 }
+
 section.ModalCarrinho h4 {
     width: 100%;
     padding: 20px;
@@ -54,7 +61,7 @@ section.ModalCarrinho h4 {
 
 /* Estrutura interna do modal: limitar as regras ao primeiro nível
    para não deformar os cards e seus elementos filhos. */
-section.ModalCarrinho > div {
+section.ModalCarrinho>div {
     width: 100%;
     height: calc(100% - 65px);
     display: flex;
@@ -62,7 +69,7 @@ section.ModalCarrinho > div {
     min-height: 0;
 }
 
-section.ModalCarrinho > div > .InserirProduto {
+section.ModalCarrinho>div>.InserirProduto {
     width: 100%;
     height: auto;
     flex: 1 1 auto;
@@ -75,7 +82,7 @@ section.ModalCarrinho > div > .InserirProduto {
     overflow-y: auto;
 }
 
-section.ModalCarrinho > div > .Informacoes {
+section.ModalCarrinho>div>.Informacoes {
     width: 100%;
     height: auto;
     min-height: 65px;
@@ -212,6 +219,7 @@ section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section .Co
     font-weight: bold;
     cursor: pointer;
 }
+
 section.ModalCarrinho div .Informacoes {
     width: 100%;
     height: auto;
@@ -540,6 +548,7 @@ main section.Produtos .CardProdutos .Informacoes .Bottom nav {
     gap: 20px;
     cursor: pointer;
 }
+
 /* Interações dos produtos e da sacola */
 main section.Produtos .CardProdutos .Informacoes .Top {
     display: flex;
@@ -604,19 +613,30 @@ section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section .Co
     }
 
     @keyframes slide-left {
-        0% { right: -110%; }
-        100% { right: 15px; }
+        0% {
+            right: -110%;
+        }
+
+        100% {
+            right: 15px;
+        }
     }
 
     @keyframes slide-right {
-        0% { right: 15px; }
-        100% { right: -110%; }
+        0% {
+            right: 15px;
+        }
+
+        100% {
+            right: -110%;
+        }
     }
 
     main section.Produtos {
         grid-template-columns: 1fr;
     }
 }
+
 section.AbaSacola {
     position: fixed;
     width: calc(100% - 100px);
@@ -628,15 +648,18 @@ section.AbaSacola {
     display: grid;
     grid-template-columns: 60% 40%;
 }
+
 section.AbaSacola section.CarrinhoSacola {
     padding: 20px;
     display: flex;
     flex-direction: column;
 }
+
 section.AbaSacola section.CarrinhoSacola header {
     width: 100%;
     height: auto;
 }
+
 section.AbaSacola section.CarrinhoSacola header h4 {
     display: flex;
     align-items: center;
@@ -644,6 +667,7 @@ section.AbaSacola section.CarrinhoSacola header h4 {
     width: 100%;
     font-size: 20px;
 }
+
 section.AbaSacola section.CarrinhoSacola section.ProdutosSacola {
     width: 100%;
     height: 100%;
@@ -654,6 +678,7 @@ section.AbaSacola section.CarrinhoSacola section.ProdutosSacola {
     align-content: start;
     padding: 20px 10px;
 }
+
 section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSacola {
     width: 100%;
     min-width: 0;
@@ -765,6 +790,7 @@ section.AbaSacola section.CarrinhoSacola section.ProdutosSacola .CardCarrinhoSac
     font-weight: bold;
     cursor: pointer;
 }
+
 section.AbaSacola section.ContainerNotaFiscal {
     padding: 20px;
 }
@@ -780,6 +806,7 @@ section.AbaSacola section.ContainerNotaFiscal .NotaFiscal {
     gap: 20px;
     padding: 10px;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal h4 {
     width: 100%;
     padding: 20px;
@@ -805,6 +832,7 @@ section.AbaSacola section.ContainerNotaFiscal .NotaFiscal section.Valores {
     flex-direction: column;
     justify-content: space-between;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal header {
     width: 100%;
     display: flex;
@@ -815,21 +843,25 @@ section.AbaSacola section.ContainerNotaFiscal .NotaFiscal header {
     font-weight: bold;
     font-size: 20px;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal header img.icone-dourado {
     filter: brightness(0) saturate(100%) invert(83%) sepia(35%) saturate(676%) hue-rotate(352deg) brightness(99%) contrast(91%);
     width: 30px;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal section {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal section .Divisao {
     width: 100%;
     height: 2px;
     background: linear-gradient(to right, #C8A44E, #E7A913, #C8A44E);
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal section h5 {
     width: 100%;
     display: flex;
@@ -839,6 +871,7 @@ section.AbaSacola section.ContainerNotaFiscal .NotaFiscal section h5 {
     color: white;
     margin-top: 10px;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal h3 {
     color: #F1C76E;
     width: 100%;
@@ -847,6 +880,7 @@ section.AbaSacola section.ContainerNotaFiscal .NotaFiscal h3 {
     align-items: center;
     font-size: 20px;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button {
     background: linear-gradient(to left, #EAB652, #C4953E);
     padding: 20px;
@@ -859,13 +893,16 @@ section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button {
     align-items: center;
     cursor: pointer;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button:hover {
     background: none;
     border: solid #C4953E 1px;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button img {
     width: 22px;
 }
+
 section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button div {
     width: 65%;
     display: flex;
@@ -875,7 +912,7 @@ section.AbaSacola section.ContainerNotaFiscal .NotaFiscal button div {
 }
 
 /* Aba Sacola integrada ao carrinho */
-main > section.AbaSacola {
+main>section.AbaSacola {
     position: absolute;
     inset: 0;
     z-index: 2;
@@ -887,13 +924,13 @@ main > section.AbaSacola {
     border-radius: inherit;
 }
 
-main.sacola-ativa > section.Header,
-main.sacola-ativa > section.FilterSearch,
-main.sacola-ativa > section.Produtos {
+main.sacola-ativa>section.Header,
+main.sacola-ativa>section.FilterSearch,
+main.sacola-ativa>section.Produtos {
     display: none;
 }
 
-main.sacola-ativa > section.AbaSacola {
+main.sacola-ativa>section.AbaSacola {
     display: grid;
 }
 
@@ -1026,7 +1063,7 @@ section.AbaSacola .NotaFiscal .Valores {
     overflow-y: auto;
 }
 
-section.AbaSacola .NotaFiscal .Valores > section {
+section.AbaSacola .NotaFiscal .Valores>section {
     min-height: 0;
 }
 
@@ -1058,7 +1095,7 @@ section.AbaSacola .NotaFiscal .NotaVazia {
 }
 
 @media (max-width: 1050px) {
-    main > section.AbaSacola {
+    main>section.AbaSacola {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr) auto;
         overflow-y: auto;
@@ -1095,21 +1132,339 @@ section.ModalCarrinho {
     box-sizing: border-box;
 }
 
-section.ModalCarrinho > h4 {
+section.ModalCarrinho>h4 {
     height: 65px;
     box-sizing: border-box;
 }
 
-section.ModalCarrinho > div > .InserirProduto .CardCarrinho {
+section.ModalCarrinho>div>.InserirProduto .CardCarrinho {
     flex: 0 0 130px;
     box-sizing: border-box;
 }
 
-section.ModalCarrinho > div > .Informacoes h3 {
+section.ModalCarrinho>div>.Informacoes h3 {
     margin: 0;
     color: #fff;
 }
 
-section.ModalCarrinho > div > .Informacoes .icone-next-bag {
+section.ModalCarrinho>div>.Informacoes .icone-next-bag {
     flex: 0 0 30px;
+}
+
+/* Aba Ajuda */
+main section.AbaAjuda {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    overflow: hidden;
+    border-radius: inherit;
+    background: var(--BACKGROUND_TEXTURIZADO_LIGHT);
+    padding: 10px;
+}
+
+main section.AbaAjuda .Top {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    border-radius: 15px;
+    background-color: #210021;
+}
+main section.AbaAjuda .Top::after {
+    position: absolute;
+    content: "";
+    top: -20px;
+    left: -8px;
+    width: calc(100% + 17px);
+    height: 100%;
+    flex-shrink: 0;
+    background-image: url("../Images/Moldura\ Real\ Roxa\ com\ Borboletas\ Douradas.png");
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% 200%;
+    opacity: .6;
+}
+main section.AbaAjuda .Top h4 img {
+    filter: brightness(0) saturate(100%) invert(88%) sepia(28%) saturate(855%) hue-rotate(355deg) brightness(103%) contrast(97%);
+}
+main section.AbaAjuda .Top h4 {
+    position: absolute;
+    z-index: 1;
+    color: white;
+    left: 50%;
+    top: 60px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 26px;
+    width: 60%;
+    line-height: 36px;
+}
+main section.AbaAjuda .Top h4 div span {
+    color: #FBE771;
+}
+main section.AbaAjuda .Top h4 div h2 {
+    font-size: 17px;
+}
+main section.AbaAjuda .Top .ContainerInput {
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 50px;
+    border-radius: 40px;
+    background: white;
+    border: solid #C8A44E 1px;
+    box-shadow: 0 4px 4px -2px #F1C76E;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 20px;
+}
+main section.AbaAjuda .Top .ContainerInput img {
+    width: 20px;
+}
+main section.AbaAjuda .Top .ContainerInput input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    color: black;
+    font-weight: bold;
+    font-size: 17px;
+}
+main section.AbaAjuda .Top .ContainerInput input::placeholder {
+    color: black;
+}
+main section.AbaAjuda .PerguntasFrequentes {
+    width: 100%;
+    height: auto;
+    background: white;
+    border: solid #C8A44E 1px;
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+main section.AbaAjuda .PerguntasFrequentes h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+}
+main section.AbaAjuda .PerguntasFrequentes h4 img {
+    filter: brightness(0) saturate(100%) invert(68%) sepia(34%) saturate(786%) hue-rotate(4deg) brightness(100%) contrast(66%);
+    width: 30px;
+}
+main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas .CardPerguntasFrequentes {
+    width: 100%;
+}
+main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas .CardPerguntasFrequentes button {
+    position: relative;
+    width: 100%;
+    border: none;
+    background: none;
+    font-weight: bold;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas .CardPerguntasFrequentes button:hover {
+    background: black;
+    color: white;
+    border-radius: 10px;
+}
+
+main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas .CardPerguntasFrequentes button img {
+    position: absolute;
+    right: 10px;
+    filter: brightness(0) saturate(100%) invert(68%) sepia(34%) saturate(786%) hue-rotate(4deg) brightness(100%) contrast(66%);
+    width: 22px;
+}
+
+main section.AbaAjuda .Bottom {
+    width: 100%;
+    height: 160px;
+    background: url("../Images/Moldura\ Dourada\ com\ Borboletas\ Luminosas.png"), black;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 250%;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 200px;
+}
+main section.AbaAjuda .Bottom .BorderImg {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: solid #FBE771 1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main section.AbaAjuda .Bottom .BorderImg img {
+    filter: brightness(0) saturate(100%) invert(88%) sepia(28%) saturate(855%) hue-rotate(355deg) brightness(103%) contrast(97%);
+    width: 60%;
+}
+
+main section.AbaAjuda .Bottom .Info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: white;
+}
+
+main section.AbaAjuda .Bottom .Info h4 {
+    font-size: 24px;
+}
+
+main section.AbaAjuda .Bottom .Info h4 span {
+    color:#FBE771
+}
+main section.AbaAjuda .Bottom .Info button {
+    padding: 10px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(to right, #FBE771, #EAB652);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+main section.AbaAjuda .Bottom .Info button:hover {
+    background: linear-gradient(to right, #fbe671d9, #eab552e2);
+}
+
+main section.AbaAjuda .Bottom .Info button img {
+    width: 20px;
+}
+
+/* Visibilidade e navegação da aba Ajuda */
+main>section.AbaAjuda {
+    display: none;
+}
+
+main.ajuda-ativa>section.Header,
+main.ajuda-ativa>section.FilterSearch,
+main.ajuda-ativa>section.Produtos,
+main.ajuda-ativa>section.AbaSacola {
+    display: none !important;
+}
+
+main.ajuda-ativa>section.AbaAjuda {
+    display: flex;
+}
+
+main.ajuda-ativa>section.AbaAjuda .PerguntasFrequentes {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+main section.AbaAjuda .CardsPeguntas .CardPerguntasFrequentes {
+    border-bottom: 1px solid #eadfc9;
+    padding: 7px 0;
+}
+
+main section.AbaAjuda .CardsPeguntas .CardPerguntasFrequentes button {
+    text-align: left;
+    gap: 12px;
+    border-radius: 8px;
+}
+
+main section.AbaAjuda .CardsPeguntas .CardPerguntasFrequentes button.PerguntaAtiva {
+    color: #8b6828;
+}
+
+main section.AbaAjuda .CardsPeguntas .RespostaPergunta {
+    padding: 10px 20px 14px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+main section.AbaAjuda .CardsPeguntas .RespostaPergunta[hidden],
+main section.AbaAjuda .CardsPeguntas .CardPerguntasFrequentes[hidden],
+main section.AbaAjuda .CardsPeguntas .AjudaSemResultado[hidden] {
+    display: none !important;
+}
+
+main section.AbaAjuda .CardsPeguntas .AjudaSemResultado {
+    padding: 12px 8px;
+    color: #777;
+}
+
+main section.AbaAjuda .Bottom .Info button {
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    main section.AbaAjuda {
+        overflow-y: auto;
+        justify-content: flex-start;
+    }
+
+    main section.AbaAjuda .Top {
+        min-height: 230px;
+        flex: 0 0 230px;
+    }
+
+    main section.AbaAjuda .Top h4 {
+        width: 90%;
+        top: 35px;
+        font-size: 20px;
+        gap: 10px;
+    }
+
+    main section.AbaAjuda .Top h4 img {
+        width: 42px;
+    }
+
+    main section.AbaAjuda .Top h4 div h2 {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    main section.AbaAjuda .Top .ContainerInput {
+        width: 88%;
+    }
+
+    main section.AbaAjuda .Bottom {
+        min-height: 150px;
+        padding: 15px;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    main section.AbaAjuda .Bottom .BorderImg {
+        width: 65px;
+        height: 65px;
+        flex: 0 0 65px;
+    }
+
+    main section.AbaAjuda .Bottom .Info h4 {
+        font-size: 18px;
+    }
 }
