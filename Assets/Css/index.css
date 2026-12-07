@@ -1468,3 +1468,129 @@ main section.AbaAjuda .Bottom .Info button {
         font-size: 18px;
     }
 }
+
+/* Aba Sobre */
+main section.AbaSobre {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    overflow: hidden;
+    border-radius: inherit;
+    background: var(--BACKGROUND_TEXTURIZADO_LIGHT);
+    padding: 10px;
+}
+main section.AbaSobre section.CardsPersonal {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+main section.AbaSobre section.CardsPersonal .CardPersonal {
+    border-radius: 20px;
+    border: solid #C8A44E 1px;
+    width: auto;
+    height: auto;
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+}
+
+main section.AbaSobre section.CardsPersonal .CardPersonal .BordaFoto {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to left, #EAB652, #C4953E);
+    padding: 4px;
+    border-radius: 50%;
+}
+
+main section.AbaSobre section.CardsPersonal .CardPersonal .BordaFoto img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+}
+
+main section.AbaSobre section.CardsPersonal .CardPersonal .Selo {
+    position: absolute;
+    right: 5px;
+    bottom: -2px;
+    background: linear-gradient(to bottom, #5B4600, #C19400);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main section.AbaSobre section.CardsPersonal .CardPersonal .Selo img {
+    width: 14px;
+    filter: invert(1);
+}
+main section.AbaSobre section.CardsPersonal .CardPersonal .Selo img.Coroa {
+    filter: brightness(0) saturate(100%) invert(83%) sepia(38%) saturate(751%) hue-rotate(344deg) brightness(102%) contrast(101%);
+}
+main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal {
+    width: calc(100% - 120px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal h4 {
+    width: 100%;
+    font-size: 16px;
+}
+main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal span {
+    width: 100%;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal span img {
+    width: 20px;
+}
+main section.AbaSobre .HistoriaLoja {
+    background: url("../Images/Moldura\ Dourada\ com\ Borboleta\ Brilhante.png");
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    height: 300px;
+}
+main section.AbaSobre .HistoriaLoja h4 {
+    width: 100%;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+}
+main section.AbaSobre .HistoriaLoja h4 img {
+    width: 30px;
+}
+main section.AbaSobre .HistoriaLoja p {
+    width: 80%;
+    height: calc(100% - 160px);
+    padding: 0 40px;
+    line-height: 24px;
+    font-weight: bold;
+}
+
+main>section.AbaSobre {
+    display: none;
+}
+
+
+main.sobre-ativa>.CardsPersonal {
+    display: none !important;
+}
+
+main.sobre-ativa>section.AbaSobre {
+    display: flex;
+}
