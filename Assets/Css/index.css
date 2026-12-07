@@ -1173,6 +1173,7 @@ main section.AbaAjuda .Top {
     border-radius: 15px;
     background-color: #210021;
 }
+
 main section.AbaAjuda .Top::after {
     position: absolute;
     content: "";
@@ -1187,9 +1188,11 @@ main section.AbaAjuda .Top::after {
     background-size: 100% 200%;
     opacity: .6;
 }
+
 main section.AbaAjuda .Top h4 img {
     filter: brightness(0) saturate(100%) invert(88%) sepia(28%) saturate(855%) hue-rotate(355deg) brightness(103%) contrast(97%);
 }
+
 main section.AbaAjuda .Top h4 {
     position: absolute;
     z-index: 1;
@@ -1204,12 +1207,15 @@ main section.AbaAjuda .Top h4 {
     width: 60%;
     line-height: 36px;
 }
+
 main section.AbaAjuda .Top h4 div span {
     color: #FBE771;
 }
+
 main section.AbaAjuda .Top h4 div h2 {
     font-size: 17px;
 }
+
 main section.AbaAjuda .Top .ContainerInput {
     position: absolute;
     left: 50%;
@@ -1226,9 +1232,11 @@ main section.AbaAjuda .Top .ContainerInput {
     gap: 20px;
     padding: 0 20px;
 }
+
 main section.AbaAjuda .Top .ContainerInput img {
     width: 20px;
 }
+
 main section.AbaAjuda .Top .ContainerInput input {
     width: 100%;
     height: 100%;
@@ -1238,9 +1246,11 @@ main section.AbaAjuda .Top .ContainerInput input {
     font-weight: bold;
     font-size: 17px;
 }
+
 main section.AbaAjuda .Top .ContainerInput input::placeholder {
     color: black;
 }
+
 main section.AbaAjuda .PerguntasFrequentes {
     width: 100%;
     height: auto;
@@ -1259,10 +1269,12 @@ main section.AbaAjuda .PerguntasFrequentes h4 {
     gap: 10px;
     font-size: 20px;
 }
+
 main section.AbaAjuda .PerguntasFrequentes h4 img {
     filter: brightness(0) saturate(100%) invert(68%) sepia(34%) saturate(786%) hue-rotate(4deg) brightness(100%) contrast(66%);
     width: 30px;
 }
+
 main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas {
     width: 100%;
     height: 100%;
@@ -1274,6 +1286,7 @@ main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas {
 main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas .CardPerguntasFrequentes {
     width: 100%;
 }
+
 main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas .CardPerguntasFrequentes button {
     position: relative;
     width: 100%;
@@ -1284,6 +1297,7 @@ main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas .CardPerguntasF
     cursor: pointer;
     padding: 5px 10px;
 }
+
 main section.AbaAjuda .PerguntasFrequentes section.CardsPeguntas .CardPerguntasFrequentes button:hover {
     background: black;
     color: white;
@@ -1310,6 +1324,7 @@ main section.AbaAjuda .Bottom {
     justify-content: space-between;
     padding: 0 200px;
 }
+
 main section.AbaAjuda .Bottom .BorderImg {
     width: 100px;
     height: 100px;
@@ -1337,8 +1352,9 @@ main section.AbaAjuda .Bottom .Info h4 {
 }
 
 main section.AbaAjuda .Bottom .Info h4 span {
-    color:#FBE771
+    color: #FBE771
 }
+
 main section.AbaAjuda .Bottom .Info button {
     padding: 10px;
     border-radius: 40px;
@@ -1482,12 +1498,14 @@ main section.AbaSobre {
     background: var(--BACKGROUND_TEXTURIZADO_LIGHT);
     padding: 10px;
 }
+
 main section.AbaSobre section.CardsPersonal {
     width: 100%;
     display: flex;
     align-items: center;
     gap: 10px;
 }
+
 main section.AbaSobre section.CardsPersonal .CardPersonal {
     border-radius: 20px;
     border: solid #C8A44E 1px;
@@ -1533,19 +1551,23 @@ main section.AbaSobre section.CardsPersonal .CardPersonal .Selo img {
     width: 14px;
     filter: invert(1);
 }
+
 main section.AbaSobre section.CardsPersonal .CardPersonal .Selo img.Coroa {
     filter: brightness(0) saturate(100%) invert(83%) sepia(38%) saturate(751%) hue-rotate(344deg) brightness(102%) contrast(101%);
 }
+
 main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal {
     width: calc(100% - 120px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
+
 main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal h4 {
     width: 100%;
     font-size: 16px;
 }
+
 main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal span {
     width: 100%;
     font-weight: bold;
@@ -1553,9 +1575,11 @@ main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal span
     align-items: center;
     gap: 10px;
 }
+
 main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal span img {
     width: 20px;
 }
+
 main section.AbaSobre .HistoriaLoja {
     background: url("../Images/Moldura\ Dourada\ com\ Borboleta\ Brilhante.png");
     background-position: center;
@@ -1563,6 +1587,7 @@ main section.AbaSobre .HistoriaLoja {
     width: 100%;
     height: 300px;
 }
+
 main section.AbaSobre .HistoriaLoja h4 {
     width: 100%;
     padding: 40px;
@@ -1571,9 +1596,11 @@ main section.AbaSobre .HistoriaLoja h4 {
     gap: 10px;
     font-size: 20px;
 }
+
 main section.AbaSobre .HistoriaLoja h4 img {
     width: 30px;
 }
+
 main section.AbaSobre .HistoriaLoja p {
     width: 80%;
     height: calc(100% - 160px);
@@ -1593,4 +1620,27 @@ main.sobre-ativa>.CardsPersonal {
 
 main.sobre-ativa>section.AbaSobre {
     display: flex;
+}
+
+/* Ajustes dos botões criados dinamicamente nos cards */
+main section.Produtos .CardProdutos .Informacoes .Bottom nav button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+main section.Produtos .CardProdutos .Informacoes .Bottom nav button:hover {
+    transform: scale(1.12);
+}
+
+main.sobre-ativa>section.Header,
+main.sobre-ativa>section.FilterSearch,
+main.sobre-ativa>section.Produtos,
+main.sobre-ativa>section.AbaSacola,
+main.sobre-ativa>section.AbaAjuda {
+    display: none !important;
 }
