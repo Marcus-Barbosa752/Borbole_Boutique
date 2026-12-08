@@ -1,6 +1,15 @@
 export function InicializarNavegacao() {
     const Botoes = document.querySelectorAll(".BtnNav")
     const Main = document.querySelector("main")
+    const BtnToggleMain = document.querySelector(".BtnToggleMain")
+
+    BtnToggleMain.onclick = () => {
+        document.querySelector(".SpanToogleMainUm").classList.toggle("ActiveSpanToggleMainUm")
+        document.querySelector(".SpanToogleMainDois").classList.toggle("ActiveSpanToggleMainDois")
+
+        document.getElementById("Main").classList.toggle("OpenMenuMain")
+    }
+
     if (!Main || !Botoes.length) return
 
     const ClassesPagina = { inicio: [], sacola: ["sacola-ativa"], ajuda: ["ajuda-ativa"], sobre: ["sobre-ativa"] }
