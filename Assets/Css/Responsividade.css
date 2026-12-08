@@ -486,17 +486,24 @@
     section.AbaSacola #ContainerNotaFiscal {
         position: absolute;
         padding: 0;
-        /* background: red; */
         width: 100%;
-        height: 90%;
         bottom: 0;
+        height: 0;
+        padding: 0;
+        transition: .4s ease;
+    }
+
+    section.AbaSacola #ContainerNotaFiscal.OpenNotalFiscalMobile {
+        height: 90%;
+        padding: 10px;
     }
 
     section.AbaSacola #NotaFiscal {
         gap: 10px;
-        /* background: red; */
+        background: var(--BACKGROUND_TEXTURIZADO_LIGHT);
         border: none;
         box-shadow: none;
+        overflow: hidden;
     }
 
     section.AbaSacola .NotaFiscal #h4 {
@@ -512,6 +519,15 @@
         padding: 12px;
         font-size: 13px;
     }
+
+    section.AbaSacola section#ProdutosSacola {
+        min-height: 100%;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        align-content: start; /* Garante que os itens comecem do topo */
+        overflow-y: auto;
+    }      
 
     /* Ajuda */
     main section.AbaAjuda {
