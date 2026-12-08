@@ -459,11 +459,19 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(250px, 1fr) auto;
         overflow-y: auto;
+        position: relative;
     }
 
-    section.AbaSacola .CarrinhoSacola {
+    section.AbaSacola #CarrinhoSacola {
         min-height: 250px;
-        padding: 12px;
+        padding: 0px;
+    }
+
+    section.AbaSacola .CarrinhoSacola header {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 20px;
     }
 
     section.AbaSacola .CarrinhoSacola section.ProdutosSacola {
@@ -474,24 +482,30 @@
         gap: 9px;
         padding: 10px 2px 14px;
     }
-
-    section.AbaSacola .ContainerNotaFiscal {
-        padding: 0 12px 12px;
+    
+    section.AbaSacola #ContainerNotaFiscal {
+        position: absolute;
+        padding: 0;
+        /* background: red; */
+        width: 100%;
+        height: 90%;
+        bottom: 0;
     }
 
-    section.AbaSacola .NotaFiscal {
+    section.AbaSacola #NotaFiscal {
         gap: 10px;
-        padding: 9px;
+        /* background: red; */
+        border: none;
+        box-shadow: none;
     }
 
-    section.AbaSacola .NotaFiscal h4 {
-        padding: 12px;
-        font-size: 15px;
+    section.AbaSacola .NotaFiscal #h4 {
+        display: none;
     }
 
-    section.AbaSacola .NotaFiscal .Valores {
-        min-height: 210px;
-        padding: 14px;
+    section.AbaSacola .NotaFiscal #Valores {
+        min-height: 88%;
+        /* padding: 14px; */
     }
 
     section.AbaSacola .NotaFiscal button {
