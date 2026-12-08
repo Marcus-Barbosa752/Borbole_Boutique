@@ -327,8 +327,13 @@
     }
 
     main section.FilterSearch .campo-busca .icone-busca {
-        width: 27px;
-        height: 27px;
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(to bottom, #000, #0D0018);
+    }
+
+    main section.FilterSearch .campo-busca .icone-busca img {
+        width: 96%;
     }
 
     /* Produtos: imagem acima e informações abaixo, como na referência */
