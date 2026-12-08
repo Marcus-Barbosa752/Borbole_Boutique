@@ -389,12 +389,12 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 8px;
+        gap: 30px;
     }
 
     main section.Produtos .CardProdutos .Informacoes .Top {
-        font-size: 12px;
-        line-height: 1.3;
+        font-size: 17px;
+        line-height: 20px;
     }
 
     main section.Produtos .CardProdutos .Informacoes .Bottom {
@@ -404,16 +404,17 @@
         justify-content: space-between;
         gap: 8px;
         font-size: 12px;
+        margin-bottom: 10px;
     }
 
     main section.Produtos .CardProdutos .Informacoes .Bottom span {
-        font-size: 14px;
+        font-size: 17px;
     }
 
     main section.Produtos .CardProdutos .Informacoes .Bottom nav {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 30px;
     }
 
     main section.Produtos .CardProdutos .Informacoes .Bottom nav img {
