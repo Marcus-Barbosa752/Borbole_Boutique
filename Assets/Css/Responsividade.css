@@ -458,7 +458,7 @@
     main > section.AbaSacola {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(250px, 1fr) auto;
-        overflow-y: auto;
+        overflow: hidden;
         position: relative;
     }
 
@@ -474,20 +474,21 @@
         padding: 20px;
     }
 
-    section.AbaSacola .CarrinhoSacola section.ProdutosSacola {
+    section.AbaSacola .CarrinhoSacola section#ProdutosSacola {
         height: auto;
         max-height: 300px;
         grid-template-columns: minmax(0, 1fr);
-        grid-auto-rows: minmax(135px, auto);
+        grid-auto-rows: minmax(160px, auto);
         gap: 9px;
-        padding: 10px 2px 14px;
+        padding: 10px 2px 100px;
+        overflow-y: auto;
     }
     
     section.AbaSacola #ContainerNotaFiscal {
         position: absolute;
         padding: 0;
         width: 100%;
-        bottom: 0;
+        bottom: 0px;
         height: 0;
         padding: 0;
         transition: .4s ease;
@@ -512,7 +513,7 @@
 
     section.AbaSacola .NotaFiscal #Valores {
         min-height: 88%;
-        /* padding: 14px; */
+        padding: 14px;
     }
 
     section.AbaSacola .NotaFiscal button {
@@ -525,7 +526,7 @@
         width: 100%;
         display: grid;
         grid-template-columns: 1fr;
-        align-content: start; /* Garante que os itens comecem do topo */
+        align-content: start;
         overflow-y: auto;
     }      
 
