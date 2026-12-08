@@ -2,6 +2,7 @@ export function InicializarNavegacao() {
     const Botoes = document.querySelectorAll(".BtnNav")
     const Main = document.querySelector("main")
     const BtnToggleMain = document.querySelector(".BtnToggleMain")
+    const BtnToggleRebibo = document.getElementById("BtnToggleRebibo")
 
     BtnToggleMain.onclick = () => {
         document.querySelector(".SpanToogleMainUm").classList.toggle("ActiveSpanToggleMainUm")
@@ -9,6 +10,13 @@ export function InicializarNavegacao() {
 
         document.getElementById("Main").classList.toggle("OpenMenuMain")
     }
+
+    BtnToggleRebibo.onclick = () => {
+        BtnToggleRebibo.src = BtnToggleRebibo.src.includes("receipt.svg")
+            ? "Assets/Images/Icon/cross.svg"
+            : "Assets/Images/Icon/receipt.svg"
+        document.getElementById("ContainerNotaFiscal").classList.toggle("OpenNotalFiscalMobile")
+    }    
 
     if (!Main || !Botoes.length) return
 
