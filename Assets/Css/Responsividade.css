@@ -324,12 +324,14 @@
     main section.FilterSearch .campo-busca > img {
         flex: 0 0 18px;
         width: 18px;
+        display: none;
     }
 
     main section.FilterSearch .campo-busca .icone-busca {
         width: 36px;
         height: 36px;
         background: linear-gradient(to bottom, #000, #0D0018);
+        margin-top: 14px;
     }
 
     main section.FilterSearch .campo-busca .icone-busca img {
