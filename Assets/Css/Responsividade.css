@@ -647,9 +647,9 @@
     }
 
     main section.AbaSobre section.CardsPersonal .CardPersonal .BordaFoto {
-        width: 58px;
-        height: 58px;
-        flex: 0 0 58px;
+        width: 80px;
+        height: 80px;
+        flex: 0 0 80px;
     }
 
     main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal {
@@ -659,12 +659,12 @@
     }
 
     main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal h4 {
-        font-size: 11px;
+        font-size: 14px;
         overflow-wrap: anywhere;
     }
 
     main section.AbaSobre section.CardsPersonal .CardPersonal .InfoCardPersonal span {
-        font-size: 10px;
+        font-size: 12px;
         gap: 7px;
         overflow-wrap: anywhere;
     }
@@ -680,24 +680,30 @@
         padding-bottom: 15px;
         background-position: center;
         background-size: cover;
+        background: linear-gradient(to bottom, #000, #0D0018);
+        border-radius: 10px;
     }
 
     main section.AbaSobre .HistoriaLoja h4 {
         padding: 17px 13px 10px;
         gap: 8px;
         font-size: 14px;
+        color: white;
     }
 
     main section.AbaSobre .HistoriaLoja h4 img {
         width: 22px;
+        filter: invert(1);
     }
 
     main section.AbaSobre .HistoriaLoja p {
         width: 100%;
         height: auto;
         padding: 0 13px;
-        font-size: 11px;
+        font-size: 12px;
         line-height: 1.55;
+        color: white;
+        margin-top: 10px;
     }
 }
 
