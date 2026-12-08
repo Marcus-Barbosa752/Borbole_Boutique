@@ -280,6 +280,10 @@ header img.Logo {
     width: 50px;
 }
 
+body > header button.BtnToggleMain {
+    display: none;
+}
+
 header nav {
     display: flex;
     flex-direction: column;
@@ -604,37 +608,6 @@ section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes h4 {
 
 section.ModalCarrinho div .InserirProduto .CardCarrinho .Informacoes section .Count button {
     flex: 0 0 20px;
-}
-
-@media (max-width: 760px) {
-    section.ModalCarrinho {
-        right: -110%;
-        width: min(440px, calc(100vw - 30px));
-    }
-
-    @keyframes slide-left {
-        0% {
-            right: -110%;
-        }
-
-        100% {
-            right: 15px;
-        }
-    }
-
-    @keyframes slide-right {
-        0% {
-            right: 15px;
-        }
-
-        100% {
-            right: -110%;
-        }
-    }
-
-    main section.Produtos {
-        grid-template-columns: 1fr;
-    }
 }
 
 section.AbaSacola {
@@ -1094,38 +1067,6 @@ section.AbaSacola .NotaFiscal .NotaVazia {
     font-size: 13px;
 }
 
-@media (max-width: 1050px) {
-    main>section.AbaSacola {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: minmax(0, 1fr) auto;
-        overflow-y: auto;
-    }
-
-    section.AbaSacola .CarrinhoSacola {
-        min-height: 340px;
-    }
-
-    section.AbaSacola .CarrinhoSacola section.ProdutosSacola {
-        height: 270px;
-    }
-
-    section.AbaSacola .ContainerNotaFiscal {
-        padding-top: 0;
-    }
-
-    section.AbaSacola .NotaFiscal .Valores {
-        min-height: 220px;
-    }
-}
-
-@media (max-width: 600px) {
-    section.AbaSacola .CarrinhoSacola section.ProdutosSacola {
-        grid-template-columns: minmax(0, 1fr);
-        grid-auto-rows: minmax(140px, auto);
-    }
-}
-
-
 /* Correção de escopo do modal lateral da sacola */
 section.ModalCarrinho {
     display: block;
@@ -1434,55 +1375,6 @@ main section.AbaAjuda .CardsPeguntas .AjudaSemResultado {
 
 main section.AbaAjuda .Bottom .Info button {
     cursor: pointer;
-}
-
-@media (max-width: 760px) {
-    main section.AbaAjuda {
-        overflow-y: auto;
-        justify-content: flex-start;
-    }
-
-    main section.AbaAjuda .Top {
-        min-height: 230px;
-        flex: 0 0 230px;
-    }
-
-    main section.AbaAjuda .Top h4 {
-        width: 90%;
-        top: 35px;
-        font-size: 20px;
-        gap: 10px;
-    }
-
-    main section.AbaAjuda .Top h4 img {
-        width: 42px;
-    }
-
-    main section.AbaAjuda .Top h4 div h2 {
-        font-size: 13px;
-        line-height: 1.4;
-    }
-
-    main section.AbaAjuda .Top .ContainerInput {
-        width: 88%;
-    }
-
-    main section.AbaAjuda .Bottom {
-        min-height: 150px;
-        padding: 15px;
-        gap: 15px;
-        justify-content: center;
-    }
-
-    main section.AbaAjuda .Bottom .BorderImg {
-        width: 65px;
-        height: 65px;
-        flex: 0 0 65px;
-    }
-
-    main section.AbaAjuda .Bottom .Info h4 {
-        font-size: 18px;
-    }
 }
 
 /* Aba Sobre */
