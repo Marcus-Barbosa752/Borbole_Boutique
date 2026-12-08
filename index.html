@@ -152,9 +152,10 @@
 
         <!-- Aba sacola -->
         <section class="AbaSacola" aria-label="Minha sacola">
-            <section class="CarrinhoSacola">
+            <section class="CarrinhoSacola" id="CarrinhoSacola">
                 <header>
                     <h4>Sacola <span id="SacolaQuantidade">0 itens</span></h4>
+                    <img width="20" src="Assets/Images/Icon/cross.svg" alt="">
                 </header>
 
                 <section class="ProdutosSacola" id="ProdutosSacola">
@@ -163,11 +164,11 @@
             </section>
 
             <!-- Nota fiscal -->
-            <section class="ContainerNotaFiscal">
-                <div class="NotaFiscal">
-                    <h4>Total <span id="TotalNotaTopo">R$ 0,00</span></h4>
+            <section class="ContainerNotaFiscal" id="ContainerNotaFiscal">
+                <div class="NotaFiscal" id="NotaFiscal">
+                    <h4 id="h4">Total <span id="TotalNotaTopo">R$ 0,00</span></h4>
 
-                    <section class="Valores">
+                    <section class="Valores" id="Valores">
                         <header>
                             <img src="Assets/Images/Icon/shopping-bag.svg" alt="" class="icone-dourado">
                             Nota
