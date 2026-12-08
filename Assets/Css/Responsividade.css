@@ -121,6 +121,7 @@
         width: 100%;
         min-width: 0;
         height: 100%;
+        overflow: hidden;
     }
 
     body {
