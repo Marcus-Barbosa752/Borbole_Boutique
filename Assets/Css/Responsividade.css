@@ -535,13 +535,13 @@
         padding: 9px;
         gap: 12px;
         overflow-y: auto;
-        justify-content: flex-start;
+        justify-content: space-between;
     }
 
     main section.AbaAjuda .Top {
-        height: 205px;
-        min-height: 205px;
-        flex: 0 0 205px;
+        height: 140px;
+        min-height: 140px;
+        flex: 0 0 140px;
     }
 
     main section.AbaAjuda .Top h4 {
@@ -574,8 +574,8 @@
         font-size: 11px;
     }
 
-    main section.AbaAjuda .PerguntasFrequentes {
-        flex: 0 0 auto;
+    main section.AbaAjuda #PerguntasFrequentes {
+        max-height: calc(100dvh - 56%);
         padding: 12px;
         gap: 10px;
     }
@@ -594,9 +594,9 @@
         min-height: 105px;
         height: auto;
         flex: 0 0 auto;
-        padding: 10px;
+        padding: 10px 30px;
         gap: 10px;
-        justify-content: center;
+        justify-content: space-between;
         background-size: cover;
     }
 
