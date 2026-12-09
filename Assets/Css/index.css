@@ -912,6 +912,9 @@ section.AbaSacola .CarrinhoSacola {
     min-height: 0;
     overflow: hidden;
 }
+section.AbaSacola .CarrinhoSacola header img {
+    display: none;
+}
 
 section.AbaSacola .CarrinhoSacola header h4 {
     gap: 12px;
