@@ -474,6 +474,10 @@
         padding: 20px;
     }
 
+    section.AbaSacola .CarrinhoSacola header img#BtnToggleRebibo {
+        display: block;
+    }
+
     section.AbaSacola .CarrinhoSacola section#ProdutosSacola {
         height: auto;
         max-height: 300px;
