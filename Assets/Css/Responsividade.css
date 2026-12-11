@@ -236,6 +236,38 @@
         margin-top: 80px;
     }
 
+    main section.SobreProduto section.HeaderSobreProduto {
+        display: none;
+    }
+
+    main section.SobreProduto section.Sobre {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        overflow-y: auto;
+    }
+
+    main section.SobreProduto section.Sobre .FotoProduto .BgProduto {
+        width: 100%;
+        height: 100%;
+    }
+
+    main section.SobreProduto section.Sobre .Informacoes {
+        gap: 40px;
+        padding: 10px;
+    }
+
+    main section.SobreProduto section.Sobre .Informacoes .Bottom {
+        justify-content: space-between;
+    }
+
+    main section.SobreProduto section.Sobre .Informacoes .Bottom button:nth-child(1) {
+        width: 76%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
     main section.Header {
         padding: 12px 14px 8px;
         align-items: center;
