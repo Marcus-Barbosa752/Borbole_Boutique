@@ -337,6 +337,204 @@ main::-webkit-scrollbar {
     width: 0;
 }
 
+main section.SobreProduto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--BACKGROUND_TEXTURIZADO_LIGHT);
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: none;
+}
+
+main section.SobreProduto section.HeaderSobreProduto {
+    width: 100%;
+    padding: 10px;
+}
+
+main section.SobreProduto section.HeaderSobreProduto button {
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+    font-size: 17px;
+    cursor: pointer;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(to right, #FBE771, #EAB652);
+}
+
+main section.SobreProduto section.HeaderSobreProduto button:hover {
+    background: none;
+    box-shadow: 0 0 10px #EAB652;
+}
+
+main section.SobreProduto section.HeaderSobreProduto button img {
+    width: 22px;
+    transform: scaleX(-1);
+}
+
+main section.SobreProduto section.Sobre {
+    width: 100%;
+    height: calc(100% - 62px);
+    display: grid;
+    grid-template-columns: 40% 60%;
+}
+
+main section.SobreProduto section.Sobre .FotoProduto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main section.SobreProduto section.Sobre .FotoProduto .BgProduto {
+    width: 65%;
+    height: 80%;
+    background: #CECECE;
+    border-radius: 10px;
+    padding: 20px;
+    padding-bottom: 0;
+}
+main section.SobreProduto section.Sobre .FotoProduto .BgProduto img {
+    width: 100%;
+    height: 100%;
+}
+
+main section.SobreProduto section.Sobre .Informacoes {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 50px 0;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Top h4 {
+    font-size: 20px;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Top div {
+    display: flex;
+    flex-direction: column;
+    line-height: 26px;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Top div span {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio {
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .CardCorRoupa {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .InserirCores {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .InserirCores .CardCorRoupa.Branco {
+    border: solid black 1px;
+    background: white;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .InserirCores .CardCorRoupa {
+    background: red;
+    position: relative;
+    cursor: pointer;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .InserirCores .CardCorRoupa:hover {
+    box-shadow: 0 0 10px black;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .InserirCores .CardCorRoupa span {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .Tamanhos {
+    display: flex;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .Tamanhos .Tamanho {
+    padding: 4px;
+    border: solid #CFCFCF 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    border-radius: 40px;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .Tamanhos .Tamanho button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #F7E5D3;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .Tamanhos .Tamanho button:hover {
+    box-shadow: 0 0 10px black;
+    background: none;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Meio .Tamanhos .Tamanho button.BtnEscolhaCorRoupa {
+    background: linear-gradient(to bottom, black, #0D0018);
+    color: white;
+} 
+
+main section.SobreProduto section.Sobre .Informacoes .Bottom {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Bottom button {
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(to right, #EAB652, #C4953E);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+main section.SobreProduto section.Sobre .Informacoes .Bottom button:nth-child(1) {
+    padding: 10px 20px;
+}
+
 main section.Header {
     width: 100%;
     padding: var(--PADDING_LEFT_RIGHT_TOP_BOTTOM);
