@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
     <title>Borbole_Boutique</title>
     <link rel="shortcut icon" href="Assets/Images/Logo.png" type="image/x-icon">
     <link rel="stylesheet" href="Assets/Css/Variaveis.css">
@@ -91,9 +93,9 @@
 
     <main id="Main">
         <!-- Modal sobre o produto -->
-        <section class="SobreProduto">
+        <section class="SobreProduto" aria-hidden="true" aria-label="Detalhes do produto">
             <section class="HeaderSobreProduto">
-                <button><img width="30" src="Assets/Images/Icon/angle-small-right.svg" alt="">Voltar</button>
+                <button type="button" aria-label="Voltar para os produtos"><img width="30" src="Assets/Images/Icon/angle-small-right.svg" alt="">Voltar</button>
             </section>
 
             <section class="Sobre">
@@ -133,8 +135,8 @@
                     </div>
 
                     <div class="Bottom">
-                        <button><img width="20" src="Assets/Images/Icon/whatsapp.svg" alt="">Fazer pedido</button>
-                        <button><img width="20" src="Assets/Images/Icon/shopping-bag-add.svg" alt=""></button>
+                        <button type="button"><img width="20" src="Assets/Images/Icon/whatsapp.svg" alt="">Fazer pedido</button>
+                        <button type="button" aria-label="Adicionar produto à sacola" title="Adicionar à sacola"><img width="20" src="Assets/Images/Icon/shopping-bag-add.svg" alt=""></button>
                     </div>
                 </div>
             </section>
