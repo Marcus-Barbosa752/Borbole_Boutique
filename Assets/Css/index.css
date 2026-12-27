@@ -323,6 +323,7 @@ header nav button img {
 }
 
 main {
+    scroll-behavior: smooth;
     position: relative;
     height: calc(100dvh - 20px);
     width: calc(100dvw - 110px);
@@ -335,6 +336,12 @@ main {
 
 main::-webkit-scrollbar {
     width: 0;
+}
+
+/* Bloqueia a rolagem da página inicial enquanto os detalhes estão abertos. */
+main.produto-detalhe-aberto {
+    overflow: hidden !important;
+    overscroll-behavior: none;
 }
 
 main section.SobreProduto {
@@ -350,7 +357,10 @@ main section.SobreProduto {
 
 main section.SobreProduto.produto-aberto {
     display: block;
+    overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 main section.SobreProduto section.HeaderSobreProduto {
@@ -1801,7 +1811,8 @@ main section.SobreProduto .InserirCores .CardCorRoupa[style*="#e8d2b7"] {
 
 @media (max-width: 900px) {
     main section.SobreProduto.produto-aberto {
-        overflow: visible;
+        overflow-x: hidden;
+        overflow-y: auto;
     }
 
     main section.SobreProduto .Sobre {
@@ -1812,5 +1823,13 @@ main section.SobreProduto .InserirCores .CardCorRoupa[style*="#e8d2b7"] {
     main section.SobreProduto .Informacoes * {
         color-scheme: light;
         forced-color-adjust: none;
+    }
+}
+
+
+/* Respeita a preferência do usuário por movimento reduzido. */
+@media (prefers-reduced-motion: reduce) {
+    main {
+        scroll-behavior: auto;
     }
 }
