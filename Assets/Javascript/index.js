@@ -9,6 +9,7 @@ import { InicializarAjuda } from "./Ajuda.js"
 
 const $ = (Seletor) => document.querySelector(Seletor)
 const Elementos = {
+    Main: $("main"),
     InsertProduct: $("#InsertProduct"), InserirProduto: $(".InserirProduto"), CampoBusca: $(".campo-busca input"),
     BotoesFiltro: [...document.querySelectorAll(".FilterSearch nav button")], ModalCarrinho: $(".ModalCarrinho"),
     BtnToggleSacola: $("#BtnToggleSacola"), ContadorModal: $(".ModalCarrinho > h4 span"),
@@ -30,6 +31,7 @@ const Carrinho = CriarCarrinho()
 let ListaProdutos = []
 let FiltroAtual = "Tudo"
 let ProdutoSelecionado = null
+let PosicaoScrollInicio = 0
 const Renderizador = CriarRenderizadorCarrinho({ elementos: Elementos, carrinho: Carrinho, produtos: () => ListaProdutos })
 
 function RenderizarProdutos() {
@@ -127,6 +129,11 @@ function AbrirDetalhesProduto(Index) {
     Elementos.TamanhosDetalhe.innerHTML = Tamanhos.length
         ? Tamanhos.map((Tamanho, i) => `<button type="button" class="${i === 0 ? "BtnEscolhaCorRoupa selecionado" : ""}" data-variant="tamanho" data-value="${Escapar(Tamanho)}" aria-pressed="${i === 0}">${Escapar(Tamanho)}</button>`).join("")
         : '<span class="VariacaoIndisponivel">Tamanho único / não se aplica</span>'
+    // Guarda a posição original antes de levar a tela inicial suavemente ao topo.
+    PosicaoScrollInicio = Elementos.Main?.scrollTop || 0
+    Elementos.Main?.scrollTo({ top: 0, behavior: "smooth" })
+    Elementos.Main?.classList.add("produto-detalhe-aberto")
+
     Elementos.SobreProduto.classList.add("produto-aberto")
     Elementos.SobreProduto.setAttribute("aria-hidden", "false")
     Elementos.SobreProduto.scrollTop = 0
@@ -136,6 +143,10 @@ function FecharDetalhesProduto() {
     Elementos.SobreProduto?.classList.remove("produto-aberto")
     Elementos.SobreProduto?.setAttribute("aria-hidden", "true")
     ProdutoSelecionado = null
+
+    // Libera o scroll da tela inicial e restaura a posição anterior.
+    Elementos.Main?.classList.remove("produto-detalhe-aberto")
+    Elementos.Main?.scrollTo({ top: PosicaoScrollInicio, behavior: "smooth" })
 }
 
 function ObterVariacoesDetalhe() {
